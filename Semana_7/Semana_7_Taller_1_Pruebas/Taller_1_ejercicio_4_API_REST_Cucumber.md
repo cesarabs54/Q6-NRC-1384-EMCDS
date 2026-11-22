@@ -113,7 +113,7 @@ public class UserQualityDemoApplication {
 ### 1.3. Ajustes a `User`, configuración, controlador REST y manejo de errores
 
 **a) Constructor vacío en `User`.** Jackson necesita un constructor sin argumentos para convertir el JSON del
-`@RequestBody` en un objeto. Agrega a la clase `User` del Taller 4:
+`@RequestBody` en un objeto. Agrega a la clase `User` del Taller 1:
 
 ```java
 public User() { }
@@ -464,7 +464,7 @@ Con este archivo `.md` puedes:
 
 ## Actividades y entregable
 
-1. Aplicar la guía sobre el proyecto `user-quality-demo` del Taller 4 y verificar que `mvn test` pasa.
+1. Aplicar la guía sobre el proyecto `user-quality-demo` del Taller 1 y verificar que `mvn test` pasa.
 2. Probar la API con `curl` o Postman: crear un usuario, intentar crearlo de nuevo y comprobar que responde `400` con el mensaje de error.
 3. Agregar un escenario Cucumber para «actualizar un usuario con el email de otro usuario».
 4. Agregar una prueba con `MockMvc` (`@SpringBootTest` + `@AutoConfigureMockMvc`) que valide el código HTTP del `POST /api/users`.

@@ -34,18 +34,21 @@ El estándar define el marco, la técnica define el método y la herramienta aut
 
 ## 🛠️ Talleres de la semana
 
-Se trabajan en [Semana_7_Talleres](Semana_7_Talleres/). Orden sugerido: del 1 al 3 como base y del 4 al 6 como refuerzo.
+Se trabajan en [Semana_7_Taller_1_Pruebas](Semana_7_Taller_1_Pruebas/). Orden sugerido: del 1 al 3 como base y el 4 y el 5 como refuerzo.
 
 | Taller | Contenido |
 |:--|:--|
-| [Taller 1](Semana_7_Talleres/SEMANA_7_TALLER_1.md) | Pruebas unitarias con mocks, de integración y de aceptación BDD sobre una aplicación Java de gestión de usuarios. |
-| [Taller 2](Semana_7_Talleres/SEMANA_7_TALLER_2.md) | CRUD con Spring Boot y Maven, con pruebas con Mockito, MockMvc y Cucumber. |
-| [Taller 3](Semana_7_Talleres/SEMANA_7_TALLER_3.md) | Pruebas de integración de Spring Boot con Testcontainers. |
-| [Taller 4](Semana_7_Talleres/SEMANA_7_TALLER_4.md) | Proyecto *User Quality Demo*: tres niveles de pruebas y tabla comparativa. |
-| [Taller 5](Semana_7_Talleres/SEMANA_7_TALLER_5.md) | Escala el proyecto del Taller 4 a API REST y Cucumber. |
-| [Taller 6](Semana_7_Talleres/SEMANA_7_TALLER_6.md) | Proyecto de gestión de ventas con base de datos `bd_ventas.sql` y las tres suites de pruebas. |
+| [Taller 1](Semana_7_Taller_1_Pruebas/Taller_1_ejercicio_1_User_Quality_Demo.md) | Proyecto *User Quality Demo*: pruebas unitarias con mocks, de integración y de aceptación BDD, cobertura con JaCoCo y caza de defectos sobre una aplicación Java de gestión de usuarios. |
+| [Taller 2](Semana_7_Taller_1_Pruebas/Taller_1_ejercicio_2_CRUD_Spring_Boot.md) | CRUD con Spring Boot y Maven, con pruebas con Mockito, MockMvc y Cucumber. |
+| [Taller 3](Semana_7_Taller_1_Pruebas/Taller_1_ejercicio_3_Testcontainers.md) | Pruebas de integración de Spring Boot con Testcontainers. |
+| [Taller 4](Semana_7_Taller_1_Pruebas/Taller_1_ejercicio_4_API_REST_Cucumber.md) | Escala el proyecto del Taller 1 a API REST y Cucumber. |
+| [Taller 5](Semana_7_Taller_1_Pruebas/Taller_1_ejercicio_5_Ventas_JDBC.md) | Proyecto de gestión de ventas con base de datos `bd_ventas.sql` y las tres suites de pruebas. |
 
-Los talleres 4, 5 y 6 repiten el proyecto de los talleres 1 y 2 en distinto nivel; indicar al grupo el orden de trabajo y cuáles son obligatorios.
+Los talleres 4 y 5 repiten el proyecto de los talleres 1 y 2 en distinto nivel; indicar al grupo el orden de trabajo y cuáles son obligatorios.
+
+### Ruta de calidad: perfil de Analista de Calidad de Software
+
+Para practicar competencias de una vacante de automatización de pruebas, se propone la **Ruta de calidad**, independiente de los talleres 1 a 5 y organizada en cinco sesiones, en [Semana_7_Taller_2_Ruta_de_calidad](Semana_7_Taller_2_Ruta_de_calidad/README.md): estrategia basada en riesgos, pruebas de API y SQL, automatización web con Playwright y POM, pruebas móviles con Maestro y un taller integrador de rendimiento, seguridad preventiva, CI/CD y métricas. La secuencia y las tecnologías son adaptables; las guías incluyen objetivos, actividades, entregables, rúbricas y condiciones de uso seguro del entorno.
 
 ## 📂 Materiales de la semana
 

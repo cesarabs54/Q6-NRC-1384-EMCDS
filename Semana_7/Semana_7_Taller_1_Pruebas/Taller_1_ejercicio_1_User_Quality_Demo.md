@@ -15,6 +15,7 @@
 6. [Pruebas de integración](#pruebas-de-integración)
 7. [Pruebas de aceptación (BDD)](#pruebas-de-aceptación-bdd)
 8. [Tabla comparativa](#tabla-comparativa)
+9. [Actividades y entregable](#actividades-y-entregable)
 
 ---
 
@@ -24,6 +25,8 @@ Este proyecto demuestra cómo implementar **tres niveles de pruebas** en Java:
 - **Unitarias:** validan reglas de negocio con mocks.
 - **Integración:** validan interacción real entre componentes.
 - **Aceptación (BDD):** validan criterios de usuario con escenarios Given–When–Then.
+
+Este taller reúne lo que antes eran dos ejercicios (el proyecto básico de pruebas y *User Quality Demo*): la **Parte A** construye y analiza las tres suites con cobertura JaCoCo, y la **Parte B** practica la detección de defectos.
 
 La aplicación es un pequeño servicio de **gestión de usuarios** con operaciones CRUD y reglas de negocio como:
 
@@ -96,6 +99,23 @@ user-quality-demo/
                 <configuration>
                     <useModulePath>false</useModulePath>
                 </configuration>
+            </plugin>
+
+            <!-- Cobertura de código: genera target/site/jacoco/index.html con mvn verify -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.12</version>
+                <executions>
+                    <execution>
+                        <goals><goal>prepare-agent</goal></goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>verify</phase>
+                        <goals><goal>report</goal></goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
@@ -552,12 +572,26 @@ public class UserServiceAcceptanceTest {
 
 # Actividades y entregable
 
+## Parte A — Pruebas y cobertura
+
 1. Ejecutar `mvn test` y verificar que las 4 pruebas unitarias, 2 de integración y 2 de aceptación pasan.
-2. Revisar `updateUser`: el método original cambiaba el nombre antes de validar el email. Explica por qué eso era un defecto
-   y qué prueba lo detecta (`updateUser_doesNotChangeName_whenEmailIsTakenByAnotherUser`).
+2. Elaborar una tabla que relacione cada una de las 8 pruebas con la regla de negocio que protege y con el nivel de prueba (unitaria, integración o aceptación). Luego, para `updateUser`, escribir un párrafo breve: ¿qué reglas del método **no** están protegidas por ninguna de las 8 pruebas y qué podría salir mal en cada caso?
 3. Agregar la regla «el email debe contener `@`» con dos pruebas unitarias, una de integración y un escenario BDD.
 4. Agregar una prueba de integración para `updateUser` que cambie solo el email y confirme que el nombre se conserva.
+5. Ejecutar `mvn verify` y abrir `target/site/jacoco/index.html`. Registrar la cobertura de líneas y ramas de `UserService` y señalar qué ramas quedan sin cubrir.
+6. Escribir un párrafo breve: ¿qué defecto habría detectado cada nivel de prueba (unitaria, integración, aceptación) que los otros no? Recuerde que una cobertura alta no demuestra que las pruebas sean buenas.
 
-**Entregable:** proyecto con las pruebas nuevas, captura de `mvn test` en verde y el párrafo de la actividad 2.
+## Parte B — Caza de defectos
+
+El docente entrega una segunda versión del proyecto, `taller-1-defectos`, con las mismas 8 pruebas originales del taller (sin las que usted agregó en la Parte A) pero con el código de `UserService` alterado. En esta parte no se sabe cuántos defectos hay ni dónde están.
+
+7. Ejecutar `mvn test` sobre `taller-1-defectos`. Para cada prueba que falle, explicar qué regla de negocio se rompe y localizar la línea responsable (compare con la versión correcta de la Parte A).
+8. Aunque la suite original no falle del todo, **no asuma que el código está bien**. Revisar `createUser` y `updateUser` y escribir **pruebas unitarias nuevas** que provoquen fallos adicionales. Piense en valores nulos, en blanco, actualizaciones parciales (solo nombre o solo email) y en conservar el propio email.
+9. Para cada defecto encontrado, redactar un reporte breve: prueba que lo detecta, resultado esperado, resultado obtenido y severidad justificada.
+10. Calcular cuántos defectos detectó la suite original (8 pruebas) y cuántos la suite ampliada con sus pruebas nuevas, y explicar por qué los demás no los detectó la suite original.
+
+**Entregable:** proyecto con las pruebas nuevas; captura de `mvn test` en verde y del informe JaCoCo de `UserService` (Parte A); captura de `mvn test` en rojo con las pruebas que fallan (Parte B); la tabla y el párrafo de la actividad 2; el párrafo de la actividad 6; y el reporte de defectos de las actividades 7 a 10.
+
+> **Nota para el docente:** `taller-1-defectos` está en `EMCDS-Talleres/Semana_7_Taller_1_Pruebas_defectos/` y su guía de respuestas en `EMCDS-Talleres/Semana_7_Taller_1_Pruebas_solucion/DEFECTOS_TALLER_1.md`. No entregue la guía a los estudiantes. Se puede evaluar con la métrica *defectos detectados / defectos sembrados* (4 en total).
 
 ---
