@@ -2,7 +2,7 @@
 
 **Proyecto:** Backend Salida de Bienes (proyecto de ejemplo)
 **Rama analizada:** `rama-desarrollo`
-**Fecha del análisis:** 2026-08-14
+**Fecha del análisis:** 2026-08-14 · **Seguimiento:** 2026-11-30 sobre la rama `main`
 **Alcance:** 132 archivos Java, ~5.490 líneas (`src/main`), 1 archivo de test.
 **Método:** Análisis estático manual (no se ejecutó SonarQube/CAST; ver sección final para dejarlo integrado).
 
@@ -24,6 +24,42 @@
 | **Total** | **20** | **≈ 127 h (~16 días-persona de 8 h)** |
 
 **Rating estimado (escala SQALE):** entre **C** y **D** — deuda manejable pero ya notable, concentrada sobre todo en ausencia de pruebas automatizadas (57 % del total).
+
+---
+
+## Seguimiento al 2026-11-30
+
+Revisión de los 20 hallazgos contra la rama `main` (commit `f7608c0`, 160 archivos Java, ~8.180 líneas). Las secciones 1 a 7 se conservan como fotografía del 2026-08-14: sus líneas, cifras y horas corresponden a ese código. La deuda en horas no se recalculó.
+
+**Resultado:** 4 resueltos · 6 parciales · 10 abiertos.
+
+| Hallazgo | Estado | Evidencia actual |
+|---|---|---|
+| 1.1 Pruebas | 🟡 Parcial | 113 pruebas sin fallos y JaCoCo configurado. `SolicitudServiceImpl`, `AutorizacionServiceImpl` e `InventarioServiceImpl` siguen cerca del 5 % de líneas cubiertas |
+| 2.1 Secreto JWT | 🟡 Parcial | Producción usa `${JWT_SECRET}` sin valor por defecto. El secreto de `dev` sigue en el repositorio y es el mismo de agosto |
+| 2.2 Path traversal en `getPdfPath` | 🔴 Abierto | Sigue sin comprobar que la ruta quede dentro de `uploadDir`. Hoy la llama `PdfServiceImpl` con la ruta de un archivo, no directamente con el parámetro de la petición |
+| 2.3 Errores no controlados | 🔴 Abierto | No hay `@ExceptionHandler(Exception.class)` |
+| 3.1 `GlobalExceptionHandler` | 🟡 Parcial | Maneja más excepciones (entre ellas `ResponseStatusException`, `ConflictException` y `SaveException`); falta el manejador genérico |
+| 3.2 `System.out.println` | ✅ Resuelto | Sin `System.out`, `System.err` ni `printStackTrace` en `src/main` |
+| 3.3 Try/catch sin valor | ✅ Resuelto | Ya no hay bloques `catch (RuntimeException e)` |
+| 3.4 Comentarios de depuración | 🟡 Parcial | Queda uno en `JwtUtils.java:58` |
+| 3.5 `RuntimeException` en `FileStorageService` | 🔴 Abierto | Se siguen lanzando excepciones genéricas |
+| 4.1 `@Valid` en controladores | 🔴 Abierto | Solo 3 de 13 controladores (`AuthController`, `ContrasenaController`, `GuardiaController`) |
+| 4.2 Validación en DTOs | 🔴 Abierto | 6 de 15 DTOs de entrada tienen anotaciones de validación |
+| 5.1 Logging estructurado | 🟡 Parcial | 9 de 160 archivos usan SLF4J; `InventarioServiceImpl` no está entre ellos |
+| 5.2 `printStackTrace` | ✅ Resuelto | Eliminado |
+| 6.1 Nombre `pdfController` | ✅ Resuelto | Renombrado a `PdfController` |
+| 6.2 Tamaño de `SolicitudServiceImpl` | 🔴 Abierto | Creció de 546 a 782 líneas; `UsuarioServiceImpl` llega a 678 |
+| 6.3 Imports con wildcard | 🔴 Abierto | Aumentaron: 44 en 33 archivos (antes 36 en 28) |
+| 6.4 Excepciones sin usar | 🔴 Abierto | `NullException` y `TokenRefreshException` no se usan |
+| 6.5 Comentarios "parche" | 🔴 Abierto | Sigue `// METODOS AUXILIARES` en `SolicitudServiceImpl.java:446` |
+| 6.6 `@Transactional(readOnly = true)` | 🟡 Parcial | 21 de 42 anotaciones declaran `readOnly`; falta auditar el resto |
+| 7.1 Ruta de subida en `dev` | 🔴 Abierto | `app.upload.dir=C:/uploads` sigue fijo en `dev`; la configuración base sí admite `APP_UPLOAD_DIR` |
+
+### Preguntas para discutir
+
+1. Se escribieron muchas pruebas, pero el núcleo del negocio casi no tiene. ¿Cómo priorizarían las siguientes según el riesgo?
+2. ¿Qué hallazgos abiertos no aparecen en el [reporte de SonarQube](03_DEUDA_TECNICA_Reporte_analisis_sonar.md) y por qué?
 
 ---
 

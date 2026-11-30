@@ -4,6 +4,8 @@ Guía paso a paso para analizar **backend_demo** (Java 21 / Spring Boot 3.4.1 / 
 
 > Ya existe un análisis manual en [`02_DEUDA_TECNICA_Reporte_analisis_manual.md`](02_DEUDA_TECNICA_Reporte_analisis_manual.md) (20 hallazgos, ~127 h estimadas). Este tutorial sirve para contrastar ese informe con una herramienta automatizada y dejarlo repetible en cada cambio.
 
+> Actualizado con la rama `main` al 2026-11-30. Para el recorrido guiado de clase (PowerShell, token en variable de entorno, taller y rúbrica) usa [`00_TUTORIAL_SONAR_QUBE.md`](00_TUTORIAL_SONAR_QUBE.md).
+
 ---
 
 ## 0. Qué vas a obtener al final
@@ -12,7 +14,7 @@ Guía paso a paso para analizar **backend_demo** (Java 21 / Spring Boot 3.4.1 / 
 - El proyecto `backend` analizado con métricas de:
   - **Reliability** (bugs), **Security** (vulnerabilidades + security hotspots), **Maintainability** (code smells).
   - **Technical Debt** en horas/minutos (misma filosofía SQALE que se usó a mano en `02_DEUDA_TECNICA_Reporte_analisis_manual.md`).
-  - **Coverage** (requiere añadir JaCoCo, ver paso 4.1) y **Duplications**.
+  - **Coverage** (con JaCoCo, ver paso 4.1) y **Duplications**.
 - Un **Quality Gate** (pasa/no pasa) que puedes usar como criterio de PR.
 
 ---
@@ -24,7 +26,7 @@ Guía paso a paso para analizar **backend_demo** (Java 21 / Spring Boot 3.4.1 / 
 | Java 21 | ✅ (`pom.xml`) | Necesario para compilar y para el propio scanner |
 | Maven | ✅ (`pom.xml`) | Usa el `mvnw`/`mvnw.cmd` si existe, o Maven instalado |
 | Docker Desktop | Ya usan Docker (hay `Dockerfile` en la raíz) | Es la forma más simple de levantar SonarQube localmente |
-| MySQL local (`f02`) | ✅ | No hace falta para el análisis estático; sólo si luego quieres correr tests de integración |
+| MySQL en `localhost:3306` | Requisito de las pruebas | El análisis estático no lo usa, pero `mvn verify` ejecuta las pruebas con el perfil `dev` y estas lo necesitan |
 
 Verifica versiones:
 
@@ -87,7 +89,7 @@ Si prefieres generarlo aparte: **My Account → Security → Generate Tokens**.
 
 ## 4. Preparar el proyecto Maven
 
-El `pom.xml` actual no tiene ni JaCoCo ni el plugin de Sonar. Añádelos así (no rompe nada existente):
+El `pom.xml` del proyecto **ya incluye** JaCoCo y el plugin de Sonar. Esta es la configuración, útil para replicarla en otro proyecto:
 
 ### 4.1 JaCoCo (para que Sonar reporte cobertura)
 
@@ -123,7 +125,7 @@ Dentro de `<plugins>` (mismo bloque `<build>` donde están `spring-boot-maven-pl
 </plugin>
 ```
 
-> Como se documenta en `02_DEUDA_TECNICA_Reporte_analisis_manual.md` (sección 1.1), hoy solo existe `BackendApplicationTests.contextLoads()`. Sin más tests, JaCoCo reportará cobertura ≈ 0 %, lo cual es correcto y es justamente la métrica que queremos que Sonar confirme automáticamente.
+> Al 2026-08-14 solo existía `BackendApplicationTests.contextLoads()`. Al 2026-11-30 hay 113 pruebas y SonarQube reporta 31.1 % de cobertura; el núcleo del negocio (solicitudes, autorizaciones e inventario) sigue cerca del 5 % de líneas cubiertas.
 
 ### 4.2 Plugin de Sonar para Maven
 
@@ -154,7 +156,7 @@ mvn clean verify sonar:sonar ^
 
 Qué hace cada fase:
 
-1. `clean verify` → compila, corre los tests existentes (`BackendApplicationTests`) y genera el reporte JaCoCo (`target/site/jacoco/jacoco.xml`).
+1. `clean verify` → compila, corre las pruebas (113 al 2026-11-30, requieren MySQL) y genera el reporte JaCoCo (`target/site/jacoco/jacoco.xml`).
 2. `sonar:sonar` → sube el análisis (código + cobertura) al SonarQube local.
 
 Al terminar verás en consola:
@@ -173,10 +175,10 @@ En `http://localhost:9000/dashboard?id=backend-demo` vas a ver:
 
 | Métrica | Qué significa aquí | Dónde mirar primero en este proyecto |
 |---|---|---|
-| **Reliability (Bugs)** | Errores probables de runtime | Revisa los `try/catch` que re-lanzan `RuntimeException` sin envolver (ver `02_DEUDA_TECNICA_Reporte_analisis_manual.md` 3.3) |
-| **Security (Vulnerabilities + Hotspots)** | Riesgos de seguridad | Debería marcar algo relacionado con `FileStorageService.getPdfPath` (path traversal, sección 2.2) y el secreto JWT hardcodeado (2.1) como *Security Hotspot* |
-| **Maintainability (Code Smells) → Technical Debt** | Minutos/horas estimadas para "limpiar" el código (rating A–E, SQALE) | Este es el número comparable con las ~127 h del informe manual |
-| **Coverage** | % de líneas/branches cubiertas por tests | Debería salir muy bajo/0 %, confirmando la sección 1.1 |
+| **Reliability (Bugs)** | Errores probables de runtime | A (0) al 2026-11-30; vigila que el código nuevo no introduzca bugs |
+| **Security (Vulnerabilities + Hotspots)** | Riesgos de seguridad | A (0), con una supresión `// NOSONAR` en `SecurityConfig`. El reporte no incluye el secreto JWT de `dev` ni la falta de control de ruta en `FileStorageService.getPdfPath` |
+| **Maintainability (Code Smells) → Technical Debt** | Minutos/horas estimadas para "limpiar" el código (rating A–E, SQALE) | 7h 16min; `UsuarioServiceImpl` concentra 3h 36min |
+| **Coverage** | % de líneas/branches cubiertas por tests | 31.1 %; faltan pruebas en solicitudes, autorizaciones e inventario |
 | **Duplications** | % de código duplicado | Útil para detectar mappers o controllers copy-pasteados |
 
 Haz clic en **"Code"** (panel izquierdo) para navegar archivo por archivo y ver los *issues* marcados en línea, con severidad (`Blocker`, `Critical`, `Major`, `Minor`, `Info`) y el tiempo de remediación estimado por issue — es el mismo criterio ("remediation cost") que se usó a mano en el informe existente.
@@ -230,6 +232,8 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 ```
 
+> El proyecto de ejemplo necesitaría además un servicio MySQL en el *job*, porque las pruebas se conectan a la base de datos; el workflow anterior es solo la base.
+
 Esto deja la medición de deuda técnica corriendo en cada PR en vez de ser un análisis puntual — es justo lo que `02_DEUDA_TECNICA_Reporte_analisis_manual.md` deja pendiente en su "Nota metodológica" final.
 
 ---
@@ -239,8 +243,8 @@ Esto deja la medición de deuda técnica corriendo en cada PR en vez de ser un a
 Después del primer análisis, contrasta:
 
 - **Deuda total en horas** que reporta Sonar (pestaña *Measures → Maintainability → Technical Debt*) vs. las **~127 h** del informe manual.
-- **Rating SQALE** (A–E) que da Sonar vs. el rango **C–D** estimado a mano.
-- Revisa si Sonar detecta issues que el informe manual no cubrió (p. ej. complejidad ciclomática en `SolicitudServiceImpl`, que ya se señala como "concentra demasiada responsabilidad" en la sección 6.2).
+- **Rating SQALE** (A–E) que da Sonar vs. el rango **C–D** estimado a mano en agosto (las ~127 h también son de ese código).
+- Revisa si Sonar detecta issues que el informe manual no cubrió (p. ej. la complejidad cognitiva en `UsuarioServiceImpl`, que el informe manual no señaló).
 
 No van a coincidir exactamente (Sonar no sabe que falta cobertura de negocio específica del dominio del proyecto, y el informe manual no mide complejidad ciclomática número por número), pero deberían apuntar en la misma dirección: cobertura de pruebas como el hueco más grande, seguido de logging/manejo de errores y code smells de mantenibilidad.
 
@@ -253,4 +257,4 @@ No van a coincidir exactamente (Sonar no sabe que falta cobertura de negocio esp
 | `docker run` falla / contenedor se reinicia solo | `vm.max_map_count` bajo | Ver nota al final del paso 2 |
 | `sonar:sonar` falla con 401 | Token inválido o expirado | Regenera el token (paso 3) |
 | Coverage aparece en 0 % siempre | Falta ejecutar `test`/`verify` antes de `sonar:sonar`, o falta el plugin JaCoCo | Confirma que corriste `mvn clean verify sonar:sonar` completo (no solo `sonar:sonar`) |
-| El análisis tarda mucho | Primera vez indexando 132 archivos Java | Es normal; las siguientes corridas son incrementales |
+| El análisis tarda mucho | Primera vez indexando el proyecto (160 archivos Java) | Es normal; las siguientes corridas son incrementales |

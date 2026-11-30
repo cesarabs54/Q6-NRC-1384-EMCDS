@@ -22,7 +22,7 @@ CMMI se usa aquí como **checklist de áreas de proceso**, no como certificació
 | **PMC** (Monitoreo y control de proyecto) | Parcial | `git log` como historial de avance; este documento formaliza el seguimiento semanal (sección 4) |
 | **MA** (Medición y análisis) | En construcción | Este documento + informes 02/03 son el punto de partida |
 | **CM** (Gestión de configuración) | ✅ Cubierto | Git + ramas por feature (`rama-desarrollo`), commits descriptivos |
-| **VER** (Verificación) | 🔴 Débil | Cobertura de pruebas 5.2 % (ver sección 2) — mayor brecha del proyecto |
+| **VER** (Verificación) | 🟡 En mejora | Cobertura de pruebas 31.1 % al 2026-11-30 (base 5.2 %, ver secciones 2 y 4) — sigue siendo la mayor brecha del proyecto |
 | **PPQA** (Aseguramiento de calidad de proceso y producto) | En construcción | SonarQube + Quality Gate (`01_DEUDA_TECNICA_Tutorial.md`) cubre la parte automatizada |
 
 **Lectura práctica:** el proyecto está en un nivel de madurez informal (comparable a CMMI nivel 1-2): hay disciplina de control de versiones y arquitectura documentada (`CLAUDE.md`), pero falta institucionalizar medición (MA) y verificación (VER). Las secciones 3 y 4 de este documento son el mecanismo para cerrar esa brecha sin necesitar un programa CMMI completo.
@@ -72,22 +72,24 @@ PSP aplica a nivel individual (cada desarrollador que toca el backend). Los nive
 
 Estos son los valores de referencia contra los que se compara el progreso semanal (sección 4). Provienen de los informes ya generados para este mismo commit/rama.
 
-| Métrica | Valor base | Fuente |
-|---|---|---|
-| Líneas de código (`src/main`) | ~5.490 (132 archivos Java) / 4.3k según Sonar | `02_...manual.md`, `03_...sonar.md` |
-| Cobertura de pruebas | **5.2 %** | SonarQube (`03_...sonar.md`) |
-| Duplicación de código | 0.0 % | SonarQube |
-| Quality Gate | ✅ Passed ("Sonar way", umbral laxo) | SonarQube |
-| Rating Reliability | C (4 issues) | SonarQube |
-| Rating Security | D (1 issue) | SonarQube |
-| Rating Maintainability | A (94 issues, ratio bajo) | SonarQube |
-| Deuda técnica (SQALE, solo code smells) | 1d 3h (≈11 h) | SonarQube |
-| Deuda técnica total estimada (manual, incluye tests faltantes) | ≈127 h (~16 días-persona) | `02_...manual.md` |
-| Rating SQALE estimado (manual) | C–D | `02_...manual.md` |
-| Issues por severidad (Sonar) | 1 Blocker · 27 High · 38 Medium · 24 Low · 5 Info | `03_...sonar.md` |
-| Controladores con `@Valid` | 4 de 11 | `02_...manual.md §4.1` |
-| DTOs de entrada con validación | 4 de 12 | `02_...manual.md §4.2` |
-| Clases con logging SLF4J | 4 de 132 | `02_...manual.md §5.1` |
+| Métrica | Valor base (2026-08-14) | Corte 2026-11-30 | Fuente de la línea base |
+|---|---|---|---|
+| Líneas de código (`src/main`) | ~5.490 (132 archivos Java) / 4.3k según Sonar | 160 archivos Java, ~8.180 líneas / 6.4k según Sonar | `02_...manual.md`, `03_...sonar.md` |
+| Cobertura de pruebas | **5.2 %** | 31.1 % | SonarQube (`03_...sonar.md`) |
+| Duplicación de código | 0.0 % | 0.0 % | SonarQube |
+| Quality Gate | ✅ Passed ("Sonar way", umbral laxo) | ❌ Failed | SonarQube |
+| Rating Reliability | C (4 issues) | A (0 issues) | SonarQube |
+| Rating Security | D (1 issue) | A (0 issues, con una supresión `// NOSONAR`) | SonarQube |
+| Rating Maintainability | A (94 issues, ratio bajo) | A (36 issues) | SonarQube |
+| Deuda técnica (SQALE, solo code smells) | 1d 3h (≈11 h) | 7h 16min | SonarQube |
+| Deuda técnica total estimada (manual, incluye tests faltantes) | ≈127 h (~16 días-persona) | Sin recalcular | `02_...manual.md` |
+| Rating SQALE estimado (manual) | C–D | Sin recalcular | `02_...manual.md` |
+| Issues por severidad (Sonar) | 1 Blocker · 27 High · 38 Medium · 24 Low · 5 Info | 0 Blocker · 15 High · 11 Medium · 9 Low · 1 Info | `03_...sonar.md` |
+| Controladores con `@Valid` | 4 de 11 | 3 de 13 | `02_...manual.md §4.1` |
+| DTOs de entrada con validación | 4 de 12 | 6 de 15 | `02_...manual.md §4.2` |
+| Clases con logging SLF4J | 4 de 132 | 9 de 160 | `02_...manual.md §5.1` |
+
+> Los datos del corte provienen de SonarQube ([`03_DEUDA_TECNICA_Reporte_analisis_sonar.md`](03_DEUDA_TECNICA_Reporte_analisis_sonar.md)) y de la revisión del código en la rama `main`, commit `f7608c0` (sección de seguimiento de [`02_DEUDA_TECNICA_Reporte_analisis_manual.md`](02_DEUDA_TECNICA_Reporte_analisis_manual.md)).
 
 ---
 
@@ -137,7 +139,10 @@ Copiar esta tabla al inicio de cada semana y completar al cierre (viernes o últ
 | Semana (fecha inicio) | LOC añadidas | Commits | Cobertura (%) | Deuda SQALE | Defectos encontrados | Defectos corregidos | Precisión estimación | Rating Security/Reliability/Maintainability |
 |---|---|---|---|---|---|---|---|---|
 | 2026-08-14 (línea base) | — | — | 5.2 | 1d 3h | 20 (informe manual) | 0 | — | D / C / A |
+| 2026-11-30 (acumulado desde la línea base) | ≈2.1k netas (Sonar: 4.3k → 6.4k) | 51 | 31.1 | 7h 16min | 36 issues abiertos (Sonar) | Sin registro | Sin registro | A / A / A |
 | | | | | | | | | |
+
+> **Corte 2026-11-30:** Quality Gate ❌ Failed (cobertura en código nuevo 43.2 % frente a ≥80 %; 35 issues nuevos frente a 0). Severidades: 0 Blocker · 15 High · 11 Medium · 9 Low · 1 Info. 113 pruebas sin fallos. Security A incluye un aviso de CSRF suprimido con `// NOSONAR`. Detalle en [`03_DEUDA_TECNICA_Reporte_analisis_sonar.md`](03_DEUDA_TECNICA_Reporte_analisis_sonar.md).
 
 > Actualizar corriendo `mvn clean verify sonar:sonar -Dsonar.projectKey=backend-demo -Dsonar.host.url=http://localhost:9000 -Dsonar.token=TU_TOKEN` (ver `01_DEUDA_TECNICA_Tutorial.md §5`) y leyendo el dashboard antes de llenar la fila de la semana.
 
@@ -163,6 +168,8 @@ En vez de exigir desde ya el 80 % de cobertura del gate "Sonar way" por defecto 
 | Actual (base) | Informativo, sin bloqueo | — | 0 | D permitido, plan de cierre en curso |
 | Siguiente | ≥40 % en código nuevo | No crecer respecto a 1d 3h | 0 | C |
 | Posterior | ≥60 % en código nuevo | Reducir 20 % respecto a la línea base | 0 | B |
+
+**Estado al 2026-11-30 frente al umbral "Siguiente":** cumple cobertura en código nuevo (43.2 %), deuda (7h 16min), Blocker (0) y ratings (A / A). El gate "Sonar way" que se usó en el análisis falla porque exige 80 % de cobertura y 0 issues en código nuevo.
 
 Esto se configura en SonarQube como Quality Gate propio (`Quality Gates → Create`, ver `01_DEUDA_TECNICA_Tutorial.md §6.1`) en lugar de usar "Sonar way" tal cual.
 

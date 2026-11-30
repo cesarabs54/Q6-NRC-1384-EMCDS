@@ -83,6 +83,19 @@ Recursos en español como sustitutos reales de la bibliografía original (mayorm
 - [Los requisitos no funcionales de software. Una estrategia para su desarrollo en el Centro de Informática Médica (SciELO Cuba)](http://scielo.sld.cu/scielo.php?script=sci_arttext&pid=S2227-18992019000200077&lng=es&nrm=iso&tlng=es)
 - [Especificación de Requisitos según el estándar de IEEE 830 (UCM)](https://www.fdi.ucm.es/profesor/gmendez/docs/is0809/ieee830.pdf)
 
+**Artículos adicionales (requisitos no funcionales, criterios de aceptación, trazabilidad y UML):**
+
+- Ojo-Gonzalez, K., & Bonilla-Morales, B. (2021). [Requerimientos no funcionales para sistemas basados en el Internet de las cosas (IoT): Una revisión](https://doi.org/10.33412/idt.v17.2.3303). *Revista de I+D Tecnológico*, 17(2).
+- Saldarini, J., Carrizo, C., Funes, E. B., Salgado, C., Sanchez, A., & Peralta, M. G. (2023). [Calidad de productos de Software: un aporte para criterios de aceptación no funcionales en historias de usuario](http://hdl.handle.net/20.500.12272/9459). Jornadas de Ciencia y Tecnología 2023, Universidad Tecnológica Nacional.
+- Toranzo, M., Cysneiros, G., & Tirado, F. (2013). [Proceso y herramienta para la rastreabilidad de requisitos](https://www.redalyc.org/articulo.oa?id=77228591006). *Ingeniare. Revista Chilena de Ingeniería*, 21(2), 218-231.
+- Ucán-Pech, J.-P., Aguilar-Vera, R.-A., Díaz-Mendoza, J.-C., & Gómez-Gómez, O.-S. (2023). [Faltas en el aprendizaje del modelado de clases y casos de uso: una revisión sistemática](https://doi.org/10.14483/23448350.19655). *Revista Científica*, 46(1), 93-106.
+
+**Artículos recientes (2024-2026):**
+
+- Cortés Rojas, H. F. (2024). [Uso de la norma ISO 25010 para establecer requerimientos de calidad en el diseño de un prototipo tecnológico educativo basado en realidad aumentada para la enseñanza de programación básica en estudiantes de educación media](https://doi.org/10.69639/arandu.v11i2.452). *Revista Científica Internacional Arandu UTIC*, 11(2).
+- Guerra Mera, A., & Balseca Manzano, J. (2026). [Diseño y desarrollo de software en la era de la IA: retos éticos, técnicos y operativos](https://doi.org/10.63957/arksis.v1i1.0005). *ARKSIS-Journal*, 1(1), 65-76.
+- Muñoz Oceguera, C., & Hernández Salas, C. (2026). [Ingeniería de requisitos asistida por inteligencia artificial para el desarrollo de sistemas](https://doi.org/10.63688/cognitivatech.v3.i1.52). *CognitivaTech: Ingeniería de Software Inteligente y Sistemas Adaptativos*, 3(1), 52.
+
 ### Semana 5 — Técnicas de gestión de la calidad
 
 - Cornejo-Aparicio, V., Flores-Silva, S., Bedregal-Alpaca, N., & Tupacyupanqui-Jaen, D. (2020). Modelo procedimental para la especificación de requisitos funcionales en la construcción de software. *Revista Ibérica de Sistemas e Tecnologias de Informação*, (E26), 571-586. Es el mismo recurso básico de la Semana 4; el texto está en `Semana_5/`.

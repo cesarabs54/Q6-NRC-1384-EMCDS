@@ -29,7 +29,7 @@ El estándar define el marco, la técnica define el método y la herramienta aut
 | 7 | Caso DataFlow Solutions, InventoryPro v3 | Migración a microservicios; detección temprana de 54 % a 89 %, retrabajo −58 %, ciclo de release de 6 a 4 semanas, tickets de soporte −61 %. |
 | 8 | Pruebas continuas (artículo) | Pirámide de Cohn; pruebas unitarias solitarias y sociables; TDD; pruebas de contrato y de componente; Karate para aceptación; E2E con BDD; rendimiento; DevSecOps con OWASP ZAP. Norma ISO/IEC/IEEE 29119-4. |
 | 9 | Caso de crédito digital | Gestión y medición de calidad en una plataforma de crédito, con técnicas clasificadas por ISO/IEC 25010 y CMMI. |
-| 10 | Deuda técnica con SonarQube Cloud | Metodología SQALE; code smells, deuda, *debt ratio*, rating A-E y esfuerzo para llegar a A. Documentos `01` a `03` y `METRICAS_DE_CALIDAD.md`. |
+| 10 | Deuda técnica con SonarQube Cloud | Metodología SQALE; code smells, deuda, *debt ratio*, rating A-E y esfuerzo para llegar a A. Documentos `00` a `03` y `METRICAS_DE_CALIDAD.md`. |
 | 11 | Talleres de pruebas en Java | Práctica de la pirámide de pruebas: unitarias con mocks, integración (MockMvc, Testcontainers) y aceptación BDD con Cucumber. Ver la sección de talleres. |
 
 ## 🛠️ Talleres de la semana
@@ -58,7 +58,7 @@ Para practicar competencias de una vacante de automatización de pruebas, se pro
 | `Semana_7_Pruebas_continuas_articulo_profesor.pptx` y artículo *Pruebas Continuas de Software* | Pirámide de pruebas y cultura DevSecOps. |
 | `Semana_7_Caso_de_Estudio_Gestion_Calidad_Software.md` | Caso de crédito digital. |
 | `Medicion_Deuda_Tecnica_SonarQube_Cloud.md` | Deuda técnica y SQALE. |
-| `Semana_7_Caso_de_estudio/` | Tutorial y dos reportes de deuda técnica (manual y SonarQube) y métricas del backend `backend-demo`. |
+| `Semana_7_Caso_de_estudio/` | Tutorial de clase (`00`), guía de referencia (`01`), reportes de deuda técnica manual y SonarQube (actualizados al 30 de noviembre de 2026) y métricas del backend `backend-demo`. |
 | `Semana_7_Artículos/` | Apuntes para gestionar actividades de calidad, Pruebas Continuas y Dialnet (evaluación de características de un SI). |
 
 ## ⚠️ Puntos a aclarar en clase
@@ -66,7 +66,7 @@ Para practicar competencias de una vacante de automatización de pruebas, se pro
 - **Cifras del caso.** Los valores de DataFlow y del caso de crédito son hipotéticos y con fines didácticos; discutir qué evidencia haría falta para afirmar causalidad.
 - **Backend real.** `Semana_7_Caso_de_estudio/` analiza un proyecto real (`backend-demo`) como ejemplo de deuda técnica. No es un entregable del curso.
 - **Densidad por KLOC.** El caso la usa, mientras que la Semana 2 propone métricas más actuales (tasa de fuga, DORA). Presentarla como métrica clásica complementaria.
-- **Duplicados.** Los *Apuntes para gestionar actividades* están repetidos en las semanas 6, 7 y 8. Los reportes de deuda técnica `01` a `03` quedan solo en esta semana; la Semana 8 conserva `Calidad_del_Backend.md` como segunda medición.
+- **Duplicados.** Los *Apuntes para gestionar actividades* están repetidos en las semanas 6, 7 y 8. Los documentos de deuda técnica `00` a `03` quedan solo en esta semana; la Semana 8 conserva `Calidad_del_Backend.md` como segunda medición.
 
 ## 💬 Preguntas para detonar la discusión
 
